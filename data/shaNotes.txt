@@ -1,0 +1,11 @@
+All Steps of SHA-256 (Short Version)
+1. Bytes: Convert the input into raw bytes (any length).
+2. Pad: Add 0x80, 0x00 filler bytes, and the 8-byte original bit length so the total size is divisible by 64 bytes.
+3. Parse: Split into 64-byte blocks, and turn each block into 16 words (32 bits each).
+4. Expand & Mix: Stretch those 16 words into 64 words, then run 64 mixing rounds (using Ch, Maj, Sigma, and constants K) to update the 8 state words. (Repeat for every 64-byte block.)
+5. Output: Glue the final 8 words together in hex → your 256-bit (64-char) hash
+
+What is "masking" and why 0xFFFFFFFF?
+Masking is like putting a stencil / filter over a binary number to keep only the bits you want and chop off the rest.
+Each hex F is four 1 bits (1111), so 0xFFFFFFFF is thirty-two 1 bits in a row.
+Doing x & 0xFFFFFFFF keeps the lowest 32 bits and drops any extra overflow bits above 32—just like an old car odometer rolling over (0xFFFFFFFF + 5 = 0x100000004, and 0x100000004 & 0xFFFFFFFF = 0x00000004).
